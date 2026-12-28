@@ -2,20 +2,21 @@
 
 Skill editorial compartida para **Usina de Justicia**.
 
-Convierte material bruto —textos, PDFs, enlaces, entrevistas, imágenes, datos o combinaciones de esos insumos— en contenido editorial enriquecido, verificado y listo para cargar en WordPress.
+Convierte material bruto —textos, PDFs, enlaces, entrevistas, imágenes, datos o combinaciones de esos insumos— en notas verificadas y las carga en WordPress.
 
-La skill **no ejecuta acciones de publicación ni modifica la infraestructura o los repositorios del sitio**. Su función es entregar un paquete editorial listo para ser cargado en el gestor de contenidos utilizado por la organización.
+La nota queda como borrador hasta que Jair la aprueba; con su sí para esa nota, la publica el agente. La skill **no modifica la infraestructura ni los repositorios del sitio**.
 
 ## Fuente de verdad
 
 Este repositorio es la **fuente de verdad** de `usina-editorial`.
 
-No deben mantenerse versiones editoriales distintas para ChatGPT, Claude Code, Codex, OpenCode o Hermes. Cuando cambie una regla de la skill, se actualiza primero este repositorio y luego se refresca la instalación de cada harness.
+No deben mantenerse versiones editoriales distintas para Grok, ChatGPT, Claude Code, Codex, Gemini, OpenCode u otro agente. Cuando cambie una regla de la skill, se actualiza primero este repositorio y luego se refresca la instalación de cada harness.
 
 ## Qué contiene
 
 ```text
 usina-editorial/
+├── AGENTS.md
 ├── README.md
 ├── SKILL.md
 ├── agents/
@@ -28,11 +29,12 @@ usina-editorial/
     └── site-contract.md
 ```
 
+- `AGENTS.md`: puerta de entrada para agentes que no cargan skills; solo remite a `SKILL.md`.
 - `SKILL.md`: flujo principal y reglas editoriales no negociables.
 - `references/content-types.md`: patrones adaptativos según el tipo de publicación.
 - `references/research-and-sourcing.md`: investigación, verificación, jerarquía de fuentes, privacidad y tratamiento del framing periodístico.
-- `references/output-contract.md`: formato de salida listo para WordPress.
-- `references/site-contract.md`: límites entre la skill, WordPress y el frontend de Usina.
+- `references/output-contract.md`: qué se entrega con cada nota.
+- `references/site-contract.md`: carga en WordPress, categorías, fecha e imagen.
 - `references/examples.md`: ejemplos de comportamiento; no son plantillas rígidas.
 - `agents/openai.yaml`: metadatos de presentación para harnesses de OpenAI.
 
