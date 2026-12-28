@@ -1,103 +1,54 @@
-# Current site and WordPress contract
+# Contrato del sitio y de WordPress
 
-Use this reference to avoid making the editorial skill do work already handled by the website while preserving a low-editing publishing handoff.
+## Destino y acceso
 
-## Publishing boundary
+- Panel: `https://wp.usinadejusticia.org.ar/wp-admin`.
+- Cuenta: la de comunicación, con rol **Editor**. Cada agente usa el acceso que Jair le configuró. Nunca pedir ni mostrar contraseñas en el chat, ni guardarlas en este repositorio.
+- Crear siempre una **Entrada** (Entradas → Añadir nueva), nunca una Página.
 
-The user publishes posts manually through the organization's existing WordPress administration interface.
+## Campos a completar
 
-The skill's job ends with publication-ready editorial content. Do not generate deployment instructions, commits, branches, merges, JSON-LD, sitemap changes, canonical tags, Open Graph markup, or frontend code unless the user separately asks for technical work.
+1. **Título** (en español).
+2. **Cuerpo**: empieza con la bajada/primer párrafo; no repite el título; intertítulos como H2 reales.
+3. **Extracto**: siempre obligatorio. Una o dos oraciones propias que resuman la nota sin copiar literalmente el primer párrafo.
+4. **Categoría**: exactamente una de las seis categorías visibles (abajo), o la sección independiente «En los medios» si corresponde.
+5. **Etiqueta**: el nombre del medio cuando la nota reseña cobertura periodística (Prensa o En los medios). En el resto, ninguna.
+6. **Fecha**: en reseñas de cobertura periodística, la fecha de publicación del artículo original (no la de carga). En un evento viejo, la fecha del evento. En el resto, la de carga.
+7. **Imagen destacada**: obligatoria (ver abajo).
+8. **Estado**: Publicada si Jair dio el sí explícito para esa nota; si no, Borrador. Nunca «Publicar» sin ese sí.
 
-## What the site already does
+## Categorías (nombre visible · slug interno → criterio)
 
-The current frontend reads published WordPress posts and handles the technical page layer, including:
+Las seis categorías visibles en la web (tabla oficial de Usina, nov. 2026):
 
-- page-level article rendering;
-- the visible article H1 from the WordPress title field;
-- author, publication date, and reading time outside the WordPress body;
-- `NewsArticle` structured data;
-- canonical and social metadata;
-- sitemap inclusion;
-- content sanitization;
-- article image handling;
-- alternate Markdown delivery for compatible agents.
+- **Historias** · `historias` — Historias de víctimas, sus familiares y sus experiencias.
+- **Acompañamiento** · `acompanamiento` — Asistencia, orientación y trabajo directo de Usina con víctimas y familias. Ej.: la nota de Mauro Cubillas.
+- **Incidencia** · `incidencia` — Propuestas legislativas, reclamos institucionales, reformas y acciones ante autoridades.
+- **Prensa** · `prensa` — Entrevistas, apariciones en medios y repercusiones periodísticas. Ej.: las notas de NewsDigitales sobre la entrevista a Daniel Roggero.
+- **Institucional** · `institucional` — Actividades, encuentros, reconocimientos, convenios y novedades de la organización.
+- **Archivo de publicaciones** · `observatorio` — Estadísticas, informes, investigaciones y análisis basados en evidencia. En la web se muestra como «Archivo de publicaciones»; el identificador interno en el código y en WordPress sigue siendo `observatorio`. Al hablar con Jair o en textos públicos, usar el nombre visible.
 
-## Important distinction: editorial handoff vs published body
+## Sección independiente: En los medios
 
-The website ultimately renders the public article title from the WordPress title field, so the final WordPress body must not contain a duplicate H1.
+«En los medios» (`en-los-medios`) es una sección aparte, dedicada a la cobertura que hacen terceros sobre Usina. No es una de las seis categorías ni aparece entre las tarjetas principales. Las entrevistas y apariciones de integrantes de Usina van en **Prensa**. Si una nota parece encajar tanto en Prensa como en En los medios, proponer Prensa y marcarlo en la alerta editorial para que Jair decida. Nunca marcar una categoría y además En los medios sin su indicación.
 
-The skill should nevertheless show the final optimized title to the user as the first visible element of the editorial handoff, followed by the article body. Treat the displayed title as the value intended for the WordPress title field, not as part of the body.
+Ante dos opciones plausibles, decidir por el objeto principal de la nota. La categoría es taxonomía, no tono.
 
-Therefore:
+## Imagen destacada (obligatoria)
 
-- **do show** exactly one final optimized title as a normal rendered heading at the top of the response;
-- **do not include** that title again inside the body portion;
-- render the article normally in the interface instead of enclosing it in a fenced Markdown/code block;
-- do not expose raw `.md` source merely to make the answer copyable;
-- do not prepend the publication date to the article text;
-- do not output technical metadata code;
-- make the opening paragraph concise and self-sufficient so it works well as the basis for summaries/descriptions;
-- only provide a separate manual excerpt when the user explicitly asks for it or confirms that field must be completed manually.
+- **Buscarla en internet.** No tomar sin más la primera imagen del link de origen: suele ser inadecuada, sobre todo con caras de víctimas.
+- Criterios: respetuosa y contextual (lugar, institución, tribunal, fiscalía, marcha, símbolo, retrato institucional de un funcionario). Sin contenido gráfico, sin menores, sin escenas del crimen. Foto de la víctima solo si la familia o el uso público institucional la vuelven claramente apropiada, y nunca de la escena del hecho.
+- Preferir fuentes con uso permitido (prensa institucional, organismos públicos, Wikimedia Commons con licencia, material de Usina). Registrar fuente y crédito.
+- Escribir texto alternativo factual y breve, y el crédito en el epígrafe. Si es una ilustración hecha con IA, decirlo.
+- Subirla en «Imagen destacada» de la Entrada para que se muestre con el texto; completar el alt en la biblioteca de medios.
+- Si no hay una imagen adecuada: decirlo en una alerta y **no guardar la nota sin imagen**; pedir a Jair que aporte una.
 
-This distinction must remain consistent with `SKILL.md` and `output-contract.md`.
+## Lo que el sitio ya hace
 
-## Valid current categories
+El frontend toma las entradas publicadas y se encarga del H1 (desde el título), autor, fecha, tiempo de lectura, datos estructurados, metadatos sociales, sitemap e imagen. No generar código, JSON-LD ni metadatos técnicos. Tras publicar, la nota aparece en el sitio en unos 5 minutos.
 
-Choose exactly the most appropriate current editorial section:
+## Adjuntos y links
 
-- `Historias`
-- `Acompañamiento`
-- `Incidencia`
-- `Prensa`
-- `Institucional`
-- `Observatorio`
+Los documentos de respaldo pueden enlazarse, pero el cuerpo debe explicar lo sustancial. No subir documentos ni imágenes con datos personales de víctimas o menores.
 
-Use these short current category names, not similarly named legacy categories.
-
-### Category intent
-
-- **Historias** — victim/family stories where the human story is the primary editorial object.
-- **Acompañamiento** — Usina's accompaniment, support, guidance, and direct work with victims or families.
-- **Incidencia** — petitions, legal or policy advocacy, institutional requests, reform proposals, public-policy actions, and interventions intended to change institutional behavior.
-- **Prensa** — interviews, media appearances, press coverage, and public interventions whose primary event is the media participation itself.
-- **Institucional** — organizational announcements, recognitions, milestones, governance, events, partnerships, and institutional communications that do not fit another section better.
-- **Observatorio** — reports, datasets, statistics, monitoring, publications, and evidence-oriented analysis.
-
-When two categories appear plausible, choose based on the article's primary editorial object, not every topic mentioned in it.
-
-**Category is taxonomy, not tone.** Choose editorial mode, voice, structure, depth, and research needs from the event, evidence, purpose, audience, and sensitivity first. Assign the CMS category separately afterward. Never make `Incidencia`, `Prensa`, `Historias`, or any other category impose a writing style.
-
-The category is a CMS selection, not article-body content. Keep it outside the article if it must be shown to the user.
-
-## Tags
-
-The frontend can read and display WordPress tags when historical posts already contain them, but tags are **not part of the user's current manual publishing workflow**.
-
-Therefore:
-
-- do not suggest tags by default;
-- do not include a tags field in the standard output;
-- only discuss tags if the user explicitly asks for them or the publishing workflow changes in the future.
-
-## Featured image and alt text
-
-A featured image is useful on the site, but the editorial skill must not invent an image task that the user did not request.
-
-Therefore:
-
-- if the user supplied one or more images, identify the strongest usable image outside the article;
-- provide factual alt text outside the article as ordinary rendered text;
-- if no image was supplied, omit image and alt fields entirely;
-- only propose an unsupplied image when the user explicitly asks for help finding, choosing, generating, or briefing an image;
-- never imply that a hypothetical image is part of the material received;
-- do not put image guidance or alt text inside a fenced code block unless the user explicitly asks for copy-only formatting.
-
-## Attachments and links
-
-Supporting PDFs or original documents may remain attached or linked after the article body. The body must still explain the substantive information readers need; do not make the attachment the only place where the story exists.
-
-Do not output a routine `DOCUMENTOS PARA ADJUNTAR` section. The user already knows what material was supplied.
-
-Mention attachment handling separately only when there is a concrete operational reason, such as a privacy issue, an inconsistency in a source document, or a specific reader-facing link that must be inserted.
-
-If a document or source link is meant to be visible to readers as part of the publication, it may be included naturally in the article body itself.
+Si el cuerpo se copió a mano, compararlo con el texto aprobado antes de publicar.
